@@ -37,6 +37,12 @@ a{color:var(--green2)}
 .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
 .search{width:100%;padding:12px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:16px;color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.filterrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.filterrow .chips{margin-top:0}
+.filterrow .plbar{margin-top:0}
+.favplrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.favplrow .plbar{margin-top:0}
+.chip .dstars{color:#EAB308;letter-spacing:1px;font-size:14px}
 .chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
 .chip.active{background:var(--green);color:#fff;border-color:var(--green)}
 .toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -73,8 +79,6 @@ a{color:var(--green2)}
 .badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px}
 .badge.easy{background:#DCFCE7;color:#166534}.badge.mid{background:#FEF9C3;color:#854D0E}.badge.hard{background:#FFE4E6;color:#9F1239}
 .stars{color:#EAB308;letter-spacing:1px;font-size:14px}
-.status{font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface2)}
-.status.known{background:var(--green);color:#fff;border-color:var(--green)}
 /* detail */
 .detail{display:none}.detail.open{display:block}
 .backbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}
@@ -123,6 +127,35 @@ select.tempo{border-radius:999px;padding:10px 12px;font-weight:800;border:1.5px 
 .hidden{display:none !important}
 .progressbar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
 .progressbar i{display:block;height:100%;background:var(--green);transition:width .3s}
+/* Ulubione i playlisty (localStorage) */
+.favbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink)}
+.favbtn .star{font-size:17px;line-height:1;color:#B8C4BB}
+.favbtn.isfav{border-color:var(--yellow);background:var(--yellow-soft);color:var(--yellow-ink)}
+.favbtn.isfav .star{color:#EAB308}
+.plbar{margin-top:10px}
+.pl-toggle{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.pl-toggle .chev{font-size:14px;color:var(--green);transition:transform .2s}
+.pl-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.pl-toggle.active{background:var(--green);color:#fff;border-color:var(--green)}
+.pl-toggle.active .chev{color:#fff}
+#plWrap{margin-top:10px}
+.plcreate{display:flex;gap:8px;flex-wrap:wrap}
+.plcreate input{flex:1 1 170px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;color:var(--ink);min-height:44px}
+.plcreate .btn{white-space:nowrap}
+.plchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.plchipwrap{display:inline-flex;align-items:stretch}
+.plchip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px 0 0 999px;padding:8px 6px 8px 13px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);border-right:none}
+.plchip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.pldel{border:1.5px solid var(--line);background:var(--surface);border-radius:0 999px 999px 0;padding:8px 11px 8px 7px;font-size:13px;font-weight:800;cursor:pointer;color:var(--muted)}
+.plchipwrap.active .plchip,.plchipwrap.active .pldel{background:var(--green);color:#fff;border-color:var(--green)}
+.pldel.confirm{background:#C4532E;color:#fff;border-color:#C4532E}
+.plhint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.plpanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.plpanel h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pltoggles{display:flex;gap:8px;flex-wrap:wrap}
+.pltoggle{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.pltoggle.in{background:var(--green);color:#fff;border-color:var(--green)}
+.plpanel .plcreate{margin-top:12px}
 </style>
 </head>
 <body>
@@ -137,7 +170,7 @@ select.tempo{border-radius:999px;padding:10px 12px;font-weight:800;border:1.5px 
       <div class="stats">
         <div class="stat"><b>10</b><span id="statStart">piosenek na start</span></div>
         <div class="stat"><b>32</b><span id="statAll">w całym śpiewniku</span></div>
-        <div class="stat"><b id="knownStat">0 / 10</b><span id="statKnown">oznaczonych „umiem”</span></div>
+        <div class="stat"><b id="favStat">0 / 10</b><span id="statFav">w ulubionych</span></div>
       </div>
       <div style="margin-top:10px;max-width:320px"><div class="progressbar"><i id="progBar" style="width:0%"></i></div></div>
       <div class="langswitch" role="group" aria-label="Język / 言語">
@@ -149,22 +182,34 @@ select.tempo{border-radius:999px;padding:10px 12px;font-weight:800;border:1.5px 
 </header>
 
 <main class="wrap" id="listView">
-  <button class="gloss-toggle" id="glossToggle" type="button" aria-expanded="false" aria-controls="glossWrap"><span class="gt" id="glossTitle">Jak czytać wymowę? — 12 zasad dla Polaków</span><span class="chev" aria-hidden="true">▾</span></button>
-  <div id="glossWrap" class="hidden"><div class="gloss" id="gloss"></div></div>
-
   <div class="toolbar">
     <input class="search" id="search" type="search" placeholder="Szukaj piosenki… np. Paraná, morze, dendê, Besouro" aria-label="Szukaj piosenki"/>
-    <div class="chips" id="filters">
-      <button class="chip active" data-f="all">Wszystkie (10)</button>
-      <button class="chip" data-f="easy">Łatwe — na pierwszy trening</button>
-      <button class="chip" data-f="known">Umiem</button>
-      <button class="chip" data-f="todo">Do powtórki</button>
+    <div class="filterrow">
+      <div class="chips" id="filters">
+        <button class="chip active" data-f="all">Wszystkie (10)</button>
+        <button class="chip" data-f="diff1" aria-label="Poziom trudności 1 z 3" title="Poziom trudności 1 z 3"><span class="dstars" aria-hidden="true">★</span></button>
+        <button class="chip" data-f="diff2" aria-label="Poziom trudności 2 z 3" title="Poziom trudności 2 z 3"><span class="dstars" aria-hidden="true">★★</span></button>
+        <button class="chip" data-f="diff3" aria-label="Poziom trudności 3 z 3" title="Poziom trudności 3 z 3"><span class="dstars" aria-hidden="true">★★★</span></button>
+      </div>
+    </div>
+    <div class="favplrow">
+      <button class="chip" id="favFilterBtn" type="button">★ Ulubione</button>
+      <div class="plbar">
+        <button class="pl-toggle" id="plToggle" type="button" aria-expanded="false" aria-controls="plWrap">🎵 <span id="plBarTitle">Moje playlisty</span><span class="chev" aria-hidden="true">▾</span></button>
+      </div>
+    </div>
+    <div id="plWrap" class="hidden">
+      <div class="plcreate">
+        <input id="plName" type="text" maxlength="40" placeholder="Nazwa nowej playlisty…" aria-label="Nazwa nowej playlisty"/>
+        <button class="btn primary" id="plCreateBtn" type="button">＋ Utwórz playlistę</button>
+      </div>
+      <div class="plchips" id="plChips"></div>
+      <p class="plhint" id="plHint"></p>
     </div>
     <div class="toggles">
-      <label class="toggle"><input type="checkbox" id="tgPhon" checked/> <span id="tgPhonLbl">Pokaż wymowę</span></label>
-      <label class="toggle"><input type="checkbox" id="tgTrans" checked/> <span id="tgTransLbl">Pokaż tłumaczenie</span></label>
-      <label class="toggle"><input type="checkbox" id="tgCoro"/> <span id="tgCoroLbl">Tylko refren (coro)</span></label>
-      <button class="toggle" id="rulesChip" type="button">📖 <span id="rulesChipLbl">Zasady wymowy</span></button>
+      <label class="toggle"><input type="checkbox" id="tgPhon" checked/> <span id="tgPhonLbl">Wymowa</span></label>
+      <label class="toggle"><input type="checkbox" id="tgTrans" checked/> <span id="tgTransLbl">Tłumaczenie</span></label>
+      <label class="toggle"><input type="checkbox" id="tgCoro"/> <span id="tgCoroLbl">Coro</span></label>
     </div>
   </div>
 
@@ -184,7 +229,7 @@ select.tempo{border-radius:999px;padding:10px 12px;font-weight:800;border:1.5px 
 
 <script>
 var SONGS=[
-{id:"paranaue",title:"Paranauê",diff:2,diffLabel:"Średnia",about:"Jedna z najsłynniejszych piosenek capoeiry. Nawiązuje do wojny o Paragwaj (1864–1870): niewolników wysłano na front z obietnicą wolności za powrót żywy. Nad rzeką Paraná śpiewali tę pieśń w drodze powrotnej. „Paraná” symbolizuje wolność.",lines:[
+{id:"paranaue",title:"Paranauê",diff:2,dja:3,diffLabel:"Średnia",about:"Jedna z najsłynniejszych piosenek capoeiry. Nawiązuje do wojny o Paragwaj (1864–1870): niewolników wysłano na front z obietnicą wolności za powrót żywy. Nad rzeką Paraná śpiewali tę pieśń w drodze powrotnej. „Paraná” symbolizuje wolność.",lines:[
 {t:"solo",pt:"Vou dizer minha mulher, Paraná",ph:"WOŁ dżi-ZER MI-ńa mu-LIER, para-NA",pl:"Powiem mojej żonie, Paraná"},
 {t:"solo",pt:"Capoeira me venceu, Paraná",ph:"kapo-EJ-ra me wen-SEŁ, para-NA",pl:"Capoeira mnie pokonała, Paraná"},
 {t:"coro",pt:"Paranauê, paranauê, Paraná",ph:"parana-ŁE, parana-ŁE, para-NA",pl:"Paranauê, paranauê, Paraná"},
@@ -194,14 +239,14 @@ var SONGS=[
 {t:"solo",pt:"Mas na minha terra eu sou, Paraná",ph:"MAS na MI-ńa TE-ra EŁ SOŁ, para-NA",pl:"Lecz w mojej ziemi jestem, Paraná"},
 {t:"solo",pt:"A mulher pra ser bonita, Paraná",ph:"a mu-LIER pra SER bu-NI-ta, para-NA",pl:"Kobieta, żeby być piękna, Paraná"},
 {t:"solo",pt:"Não precisa se pintar, Paraná",ph:"NAŁ pre-SI-za se pin-TAR, para-NA",pl:"Nie musi się malować, Paraná"}]},
-{id:"beira-mar",title:"Beira mar ioiô",diff:1,diffLabel:"Łatwa",about:"Ioiô i iaiá — tak niewolnicy nazywali synów i córki swojego pana. Dziś to czułe, tradycyjne zwroty w piosenkach znad morza. Idealna piosenka na rozgrzewkę głosu — prawie cały czas śpiewa chór.",lines:[
+{id:"beira-mar",title:"Beira mar ioiô",diff:1,dja:1,diffLabel:"Łatwa",about:"Ioiô i iaiá — tak niewolnicy nazywali synów i córki swojego pana. Dziś to czułe, tradycyjne zwroty w piosenkach znad morza. Idealna piosenka na rozgrzewkę głosu — prawie cały czas śpiewa chór.",lines:[
 {t:"coro",pt:"Beira mar ioiô, beira mar iaiá",ph:"BEJ-ra MAR jo-JO, BEJ-ra MAR ja-JA",pl:"Brzeg morza, ioiô, brzeg morza, iaiá"},
 {t:"coro",pt:"Beira mar ioiô, beira mar iaiá",ph:"BEJ-ra MAR jo-JO, BEJ-ra MAR ja-JA",pl:"Brzeg morza, ioiô, brzeg morza, iaiá"},
 {t:"coro",pt:"Beira mar, beira mar",ph:"BEJ-ra MAR, BEJ-ra MAR",pl:"Brzeg morza, brzeg morza"},
 {t:"coro",pt:"É de ioiô",ph:"E dżi jo-JO",pl:"To jest ioiô"},
 {t:"coro",pt:"Beira mar, beira mar",ph:"BEJ-ra MAR, BEJ-ra MAR",pl:"Brzeg morza, brzeg morza"},
 {t:"coro",pt:"É de iaiá",ph:"E dżi ja-JA",pl:"To jest iaiá"}]},
-{id:"quem-vem-la",title:"Quem vem lá, sou eu",diff:1,diffLabel:"Łatwa",about:"Klasyczne pytanie i odpowiedź w roda: „Kto tam idzie? — To ja!”. Berimbau zagrał — capoeira to ja. Zwrotki opowiadają o Bahii i Salvadorze, kolebce capoeiry, oraz o oporze Afrykanów.",lines:[
+{id:"quem-vem-la",title:"Quem vem lá, sou eu",diff:1,dja:2,diffLabel:"Łatwa",about:"Klasyczne pytanie i odpowiedź w roda: „Kto tam idzie? — To ja!”. Berimbau zagrał — capoeira to ja. Zwrotki opowiadają o Bahii i Salvadorze, kolebce capoeiry, oraz o oporze Afrykanów.",lines:[
 {t:"coro",pt:"Quem vem lá — sou eu",ph:"keń WEŃ LA — soł EŁ",pl:"Kto tam przychodzi — to ja"},
 {t:"coro",pt:"Quem vem lá — sou eu",ph:"keń WEŃ LA — soł EŁ",pl:"Kto tam przychodzi — to ja"},
 {t:"coro",pt:"Berimbau bateu, capoeira sou eu",ph:"berim-BAŁ ba-TEŁ, kapo-EJ-ra soł EŁ",pl:"Berimbau zagrał, capoeira to ja"},
@@ -210,7 +255,7 @@ var SONGS=[
 {t:"solo",pt:"A capoeira foi resistência",ph:"a kapo-EJ-ra FOJ hezi-STEN-sja",pl:"Capoeira była oporem"},
 {t:"solo",pt:"Os africanos nos mostrou",ph:"us afri-KA-nus nus mos-TROŁ",pl:"Afrykanie nam pokazali"},
 {t:"coro",pt:"Sou eu, sou eu — quem vem lá?",ph:"SOŁ EŁ, SOŁ EŁ — keń WEŃ LA?",pl:"To ja, to ja — kto tam przychodzi?"}]},
-{id:"marinheiro",title:"Marinheiro Só",diff:2,diffLabel:"Średnia",about:"„Samotny żeglarz” — nie jest stąd, nie ma miłości, jest z Bahii. Kto nauczył go pływać: przewrócenie statku czy kołysanie morza? Refren „Marinheiro só” wraca po każdej linijce solisty.",lines:[
+{id:"marinheiro",title:"Marinheiro Só",diff:2,dja:3,diffLabel:"Średnia",about:"„Samotny żeglarz” — nie jest stąd, nie ma miłości, jest z Bahii. Kto nauczył go pływać: przewrócenie statku czy kołysanie morza? Refren „Marinheiro só” wraca po każdej linijce solisty.",lines:[
 {t:"solo",pt:"Eu não sou daqui",ph:"EŁ NAŁ SOŁ da-KI",pl:"Nie jestem stąd"},
 {t:"coro",pt:"Marinheiro só",ph:"mari-ŃEJ-ru SO",pl:"Samotny żeglarz"},
 {t:"solo",pt:"Eu não tenho amor",ph:"EŁ NAŁ TE-ńo a-MOR",pl:"Nie mam miłości"},
@@ -221,7 +266,7 @@ var SONGS=[
 {t:"solo",pt:"Ou foi o tombo do navio, ou foi o balanço do mar",ph:"OŁ FOJ u TON-bu du na-WI-u, OŁ FOJ u ba-LAN-su du MAR",pl:"Czy to przewrócenie statku, czy kołysanie morza?"},
 {t:"solo",pt:"Lá vem, lá vem, como ele vem faceiro!",ph:"LA WEŃ, LA WEŃ, KO-mu E-li WEŃ fa-SEJ-ru!",pl:"Oto nadchodzi, oto nadchodzi — jaki radosny!"},
 {t:"solo",pt:"Todo de branco, com seu bonezinho",ph:"TO-du dżi BRAN-ku, koŃ SEŁ bone-ZI-ńo",pl:"Cały w bieli, w swojej małej czapeczce"}]},
-{id:"dona-maria",title:"Dona Maria, como vai você",diff:1,diffLabel:"Łatwa",about:"Dona Maria to legendarna capoeirista z Bahii z przełomu XIX i XX wieku, słynąca ze znakomitej gry. Piosenka to zaproszenie: graj szybko, graj pięknie — chcę zobaczyć i się nauczyć.",lines:[
+{id:"dona-maria",title:"Dona Maria, como vai você",diff:1,dja:2,diffLabel:"Łatwa",about:"Dona Maria to legendarna capoeirista z Bahii z przełomu XIX i XX wieku, słynąca ze znakomitej gry. Piosenka to zaproszenie: graj szybko, graj pięknie — chcę zobaczyć i się nauczyć.",lines:[
 {t:"coro",pt:"Dona Maria, como vai você?",ph:"DO-na ma-RI-a, KO-mu WAJ wo-SE?",pl:"Dona Maria, jak się masz?"},
 {t:"coro",pt:"Vai você, vai você",ph:"WAJ wo-SE, WAJ wo-SE",pl:"Idź ty, idź ty"},
 {t:"coro",pt:"Dona Maria, como vai você?",ph:"DO-na ma-RI-a, KO-mu WAJ wo-SE?",pl:"Dona Maria, jak się masz?"},
@@ -229,7 +274,7 @@ var SONGS=[
 {t:"coro",pt:"Dona Maria, como vai você?",ph:"DO-na ma-RI-a, KO-mu WAJ wo-SE?",pl:"Dona Maria, jak się masz?"},
 {t:"solo",pt:"Joga bonito que eu quero aprender",ph:"ŻO-ga bu-NI-tu ki EŁ KE-ru apren-DER",pl:"Graj pięknie, chcę się nauczyć"},
 {t:"coro",pt:"Dona Maria, como vai você?",ph:"DO-na ma-RI-a, KO-mu WAJ wo-SE?",pl:"Dona Maria, jak się masz?"}]},
-{id:"areia",title:"O Areia",diff:2,diffLabel:"Średnia",about:"„Piasek” — krótki refren „Areia!” odpowiada soliście po każdej linijce. Jestem malutki, ale dojdę tam. Dzieci Iemanjá — oriszy morza — grają w capoeirę Angola nad brzegiem morza.",lines:[
+{id:"areia",title:"O Areia",diff:2,dja:2,diffLabel:"Średnia",about:"„Piasek” — krótki refren „Areia!” odpowiada soliście po każdej linijce. Jestem malutki, ale dojdę tam. Dzieci Iemanjá — oriszy morza — grają w capoeirę Angola nad brzegiem morza.",lines:[
 {t:"coro",pt:"O areia, o areia do mar",ph:"o a-REJ-a, o a-REJ-a du MAR",pl:"Piasek, piasek morski"},
 {t:"coro",pt:"O areia le le, o areia",ph:"o a-REJ-a LE LE, o a-REJ-a",pl:"Piasek le le, piasek"},
 {t:"solo",pt:"Sai do meu caminho, deixa eu passar",ph:"SAJ du MEŁ ka-MI-ńo, DEJ-sza EŁ pa-SAR",pl:"Zejdź mi z drogi, pozwól mi przejść"},
@@ -240,7 +285,7 @@ var SONGS=[
 {t:"solo",pt:"Joga capoeira, filhos de Iemanjá",ph:"ŻO-ga kapo-EJ-ra, FI-lios dżi jeman-ŻA",pl:"Graj w capoeirę, dzieci Iemanjá"},
 {t:"solo",pt:"Berimbau tocou, eu vou vadiar",ph:"berim-BAŁ to-KOŁ, EŁ WOŁ wadżi-AR",pl:"Berimbau zagrał, idę się bawić"},
 {t:"solo",pt:"Capoeira Angola, na beira do mar",ph:"kapo-EJ-ra an-GO-la, na BEJ-ra du MAR",pl:"Capoeira Angola, nad brzegiem morza"}]},
-{id:"bota-dende",title:"Bota dendê que eu quero ver",diff:2,diffLabel:"Średnia",about:"Dendê to olej palmowy — w capoeirze oznacza energię, przyprawę i mistyczny charakter gry. „Dodaj dendê” = dodaj ognia do swojego jogo, do roda i do rytmu berimbau. Dobrze zagrane berimbau aż porusza serce.",lines:[
+{id:"bota-dende",title:"Bota dendê que eu quero ver",diff:2,dja:2,diffLabel:"Średnia",about:"Dendê to olej palmowy — w capoeirze oznacza energię, przyprawę i mistyczny charakter gry. „Dodaj dendê” = dodaj ognia do swojego jogo, do roda i do rytmu berimbau. Dobrze zagrane berimbau aż porusza serce.",lines:[
 {t:"coro",pt:"Aê, bota dendê que eu quero ver",ph:"a-E, BO-ta den-DE ki EŁ KE-ru WER",pl:"Hej, dodaj dendê — chcę to zobaczyć"},
 {t:"coro",pt:"Bota dendê que eu quero ver, você bota dendê",ph:"BO-ta den-DE ki EŁ KE-ru WER, wo-SE BO-ta den-DE",pl:"Dodaj dendê, chcę zobaczyć — ty dodajesz dendê"},
 {t:"solo",pt:"Bota dendê no seu jeito de jogar",ph:"BO-ta den-DE nu SEŁ ŻEJ-tu dżi żo-GAR",pl:"Dodaj dendê do swojego sposobu gry"},
@@ -248,19 +293,19 @@ var SONGS=[
 {t:"solo",pt:"Bota dendê no toque do berimbau",ph:"BO-ta den-DE nu TO-ki du berim-BAŁ",pl:"Dodaj dendê do rytmu berimbau"},
 {t:"solo",pt:"O berimbau tá tocando, venha ver",ph:"u berim-BAŁ TA to-KAN-du, WE-ńa WER",pl:"Berimbau gra — chodź zobaczyć"},
 {t:"solo",pt:"Olha o balanço do moço, esse moço tem dendê",ph:"O-lia u ba-LAN-su du MO-su, E-si MO-su TEŃ den-DE",pl:"Spójrz na balans chłopaka — ten chłopak ma dendê"}]},
-{id:"a-hora",title:"A hora é essa",diff:1,diffLabel:"Łatwa",about:"Najkrótsza droga do roda: „Już czas! Berimbau zagrał — idę grać”. Cztery linijki, które zna każdy capoeirista. Dobra jako pierwsza piosenka do nauczenia w całości.",lines:[
+{id:"a-hora",title:"A hora é essa",diff:1,dja:1,diffLabel:"Łatwa",about:"Najkrótsza droga do roda: „Już czas! Berimbau zagrał — idę grać”. Cztery linijki, które zna każdy capoeirista. Dobra jako pierwsza piosenka do nauczenia w całości.",lines:[
 {t:"coro",pt:"A hora é essa",ph:"a O-ra e E-sa",pl:"Już czas"},
 {t:"coro",pt:"A hora é essa",ph:"a O-ra e E-sa",pl:"Już czas"},
 {t:"coro",pt:"Berimbau tocou na capoeira",ph:"berim-BAŁ to-KOŁ na kapo-EJ-ra",pl:"Berimbau zagrał w capoeirze"},
 {t:"coro",pt:"Berimbau tocou, eu vou jogar",ph:"berim-BAŁ to-KOŁ, EŁ WOŁ żo-GAR",pl:"Berimbau zagrał — będę grał"}]},
-{id:"la-laue",title:"La Lauê",diff:3,diffLabel:"Trudniejsza",about:"Bem-te-vi to ptak z północnej Brazylii — jego nazwa dosłownie znaczy „dobrze widzę”. W piosence jego duch porównany jest do ducha capoeiry i grupy Aruê: w każdym dźwięku, rytmie i w każdej gindze jest styl gry.",lines:[
+{id:"la-laue",title:"La Lauê",diff:3,dja:3,diffLabel:"Trudniejsza",about:"Bem-te-vi to ptak z północnej Brazylii — jego nazwa dosłownie znaczy „dobrze widzę”. W piosence jego duch porównany jest do ducha capoeiry i grupy Aruê: w każdym dźwięku, rytmie i w każdej gindze jest styl gry.",lines:[
 {t:"coro",pt:"Bem-te-vi voou, voou",ph:"BEŃ-czi-WI wo-OŁ, wo-OŁ",pl:"Bem-te-vi leciał, leciał"},
 {t:"coro",pt:"Deixa voar — lalauê, lauê, lauá",ph:"DEJ-sza wo-AR — lala-ŁE, la-ŁE, la-ŁA",pl:"Niech leci — lalauê, lauê, lauá"},
 {t:"solo",pt:"Que som, que arte é essa?",ph:"ki SOŃ, ki AR-czi e E-sa?",pl:"Co to za dźwięk, co to za sztuka?"},
 {t:"solo",pt:"Que luta, que brincadeira, que roda maravilhosa é essa?",ph:"ki LU-ta, ki brinka-DEJ-ra, ki RO-da marawi-LIO-za e E-sa?",pl:"Co za walka, co za zabawa, co za cudowna roda?"},
 {t:"solo",pt:"É o Aruê Capoeira",ph:"E u a-ru-E kapo-EJ-ra",pl:"To Aruê Capoeira"},
 {t:"solo",pt:"Em cada som, em cada toque, em cada ginga, tem um estilo de jogo",ph:"eń KA-da SOŃ, eń KA-da TO-ki, eń KA-da ŻIN-ga, TEŃ uń es-CZI-lu dżi ŻO-gu",pl:"W każdym dźwięku, każdym rytmie, każdej gindze jest styl gry"}]},
-{id:"vou-dizer",title:"Vou dizer ao meu senhor",diff:2,diffLabel:"Średnia",about:"Żartobliwa pieśń niewolników: „Powiem mojemu panu, że masło się rozlało — ale masło nie jest moje, masło jest ioiô!”. Upadło na podłogę i się rozlało — a winny jest kto inny.",lines:[
+{id:"vou-dizer",title:"Vou dizer ao meu senhor",diff:2,dja:2,diffLabel:"Średnia",about:"Żartobliwa pieśń niewolników: „Powiem mojemu panu, że masło się rozlało — ale masło nie jest moje, masło jest ioiô!”. Upadło na podłogę i się rozlało — a winny jest kto inny.",lines:[
 {t:"coro",pt:"Vou dizer ao meu senhor que a manteiga derramou",ph:"WOŁ dżi-ZER ał MEŁ se-ŃOR ki a man-TEJ-ga de-ra-MOŁ",pl:"Powiem mojemu panu, że masło się rozlało"},
 {t:"coro",pt:"Vou dizer ao meu senhor que a manteiga derramou",ph:"WOŁ dżi-ZER ał MEŁ se-ŃOR ki a man-TEJ-ga de-ra-MOŁ",pl:"Powiem mojemu panu, że masło się rozlało"},
 {t:"solo",pt:"A manteiga não é minha, a manteiga é de ioiô",ph:"a man-TEJ-ga NAŁ e MI-ńa, a man-TEJ-ga e dżi jo-JO",pl:"Masło nie jest moje, masło jest ioiô"},
@@ -367,13 +412,14 @@ var JA_DATA={
 ["<strong>オー</strong>、ア マン・<strong>テイ</strong>・ガ <strong>ナウン</strong> <strong>エ</strong> <strong>ミー</strong>・ニャ、カ・<strong>イウ</strong> ノ <strong>シャウン</strong> エ デ・ハ・<strong>モウ</strong>","おお、バターは私のじゃない ― 床に落ちてこぼれたんだ"]]}
 };
 SONGS.forEach(function(s){var j=JA_DATA[s.id]; if(j)s.aboutJa=j.about; s.lines.forEach(function(l,i){ if(j&&j.lines[i]){l.phj=j.lines[i][0]; l.jpl=j.lines[i][1];} });});
+
 /* ===== Język strony: wykrywany z przeglądarki (ja → japoński, inaczej polski),
    przyciski Polski / 日本語 zmieniają go ręcznie na czas sesji. ===== */
 var LANG="pl";
 try{var _nl=(navigator.language||"").toLowerCase(); if(_nl.indexOf("ja")===0)LANG="ja";}catch(e){}
 var T={
-pl:{docTitle:"Śpiewnik Capoeira — nauka dla Polaków",eyebrow:"Aruê Capoeira Polska • Śpiewnik do nauki",display:"ŚPIEWNIK <span>CAPOEIRA</span>",statStart:"piosenek na start",statAll:"w całym śpiewniku",statKnown:"oznaczonych „umiem”",glossTitle:"Jak czytać wymowę? — 12 zasad dla Polaków",rulesBtn:"Zasady wymowy",closeLbl:"Zamknij",searchPh:"Szukaj piosenki… np. Paraná, morze, dendê, Besouro",chipAll:"Wszystkie (10)",chipEasy:"Łatwe — na pierwszy trening",chipKnown:"Umiem",chipTodo:"Do powtórki",tgPhon:"Pokaż wymowę",tgTrans:"Pokaż tłumaczenie",tgCoro:"Tylko refren (coro)",listTitle:"Piosenki",empty:"Brak piosenek dla tego wyszukiwania. Spróbuj innego słowa.",back:"← Wszystkie piosenki",noRec:"Brak nagrania",playAll:"🔊 Śpiewaj całość",pause:"⏸ Pauza",resume:"▶ Wznów śpiewanie",modePhon:"Głos: wymowa — tak jak napisane",modePt:"Głos: oryginał po portugalsku",selVoiceAria:"Co ma czytać głos",selTempoAria:"Tempo śpiewania",tempoSlow:"Tempo: wolno — do nauki",tempoMid:"Tempo: średnio",tempoFast:"Tempo: jak w roda",stop:"⏹ Stop",mark:"Oznacz: już umiem",marked:"✓ Umiem — cofnij",recBtn:"🎵 Prawdziwy śpiew",recTitle:"Nagranie",recFail:"Film się nie otwiera? ",recLink:"Otwórz nagranie w YouTube ↗",speed:"Prędkość:",aboutHead:"💡 O czym to jest:",roleCoro:"Coro — wszyscy",roleSolo:"Solo",listen:"Posłuchaj linijki",prev:"← Poprzednia piosenka",next:"Następna piosenka →",linesWord:"linijek",coroWord:"refren",recLabel:"🎵 prawdziwy śpiew",knownStatus:"✓ Umiem",todoStatus:"Do nauki",diff:{1:"Łatwa",2:"Średnia",3:"Trudniejsza"},diffAria:"trudność"},
-ja:{docTitle:"カポエイラ・ソングブック ― 日本語で学ぶ歌",eyebrow:"アルエ・カポエイラ ― 学習用ソングブック",display:"ソングブック <span>CAPOEIRA</span>",statStart:"まず学ぶ曲",statAll:"ソングブック全曲",statKnown:"「覚えた」マーク済み",glossTitle:"発音の読み方 ― 日本人のための12のルール",rulesBtn:"発音ルール",closeLbl:"閉じる",searchPh:"曲を検索… 例：Paraná、海、dendê、Besouro",chipAll:"すべて（10）",chipEasy:"簡単 ― 初めての練習に",chipKnown:"覚えた",chipTodo:"要復習",tgPhon:"カタカナを表示",tgTrans:"訳を表示",tgCoro:"コロだけ",listTitle:"曲",empty:"この検索に合う曲がありません。別の言葉で試してください。",back:"← 曲の一覧",noRec:"録音なし",playAll:"🔊 全部歌う",pause:"⏸ 一時停止",resume:"▶ 再開",modePhon:"声：カタカナ読み",modePt:"声：ポルトガル語原文",selVoiceAria:"声が読む内容",selTempoAria:"テンポ",tempoSlow:"テンポ：ゆっくり ― 練習用",tempoMid:"テンポ：普通",tempoFast:"テンポ：ホーダの速さ",stop:"⏹ 停止",mark:"覚えたとマーク",marked:"✓ 覚えた ― 取り消す",recBtn:"🎵 本物の歌",recTitle:"録音",recFail:"動画が開きませんか？ ",recLink:"YouTubeで録音を開く ↗",speed:"速度：",aboutHead:"💡 内容について：",roleCoro:"コロ ― 全員",roleSolo:"ソロ",listen:"この行を聞く",prev:"← 前の曲",next:"次の曲 →",linesWord:"行",coroWord:"コロ",recLabel:"🎵 本物の歌",knownStatus:"✓ 覚えた",todoStatus:"学習中",diff:{1:"簡単",2:"普通",3:"難しい"},diffAria:"難易度"}
+pl:{docTitle:"Śpiewnik Capoeira — nauka dla Polaków",eyebrow:"Aruê Capoeira Polska • Śpiewnik do nauki",display:"ŚPIEWNIK <span>CAPOEIRA</span>",statStart:"piosenek na start",statAll:"w całym śpiewniku",statFav:"w ulubionych",glossTitle:"Jak czytać wymowę? — 12 zasad dla Polaków",rulesBtn:"Zasady wymowy",closeLbl:"Zamknij",searchPh:"Szukaj piosenki… np. Paraná, morze, dendê, Besouro",chipAll:"Wszystkie (10)",diffFilter:"Trudność dla Polaka: {n} z 3",chipFav:"★ Ulubione",plBarTitle:"Moje playlisty",plNamePh:"Nazwa nowej playlisty…",plCreate:"＋ Utwórz playlistę",plNone:"Nie masz jeszcze żadnej playlisty.",plDeleteQ:"Usunąć?",plSongsWord:"piosenek",favAddLbl:"Dodaj do ulubionych",favRemoveLbl:"Usuń z ulubionych",addToPl:"Dodaj do playlisty",emptyFav:"Nie masz jeszcze ulubionych piosenek. Kliknij gwiazdkę ☆ przy piosence, aby dodać ją do ulubionych.",emptyPl:"Ta playlista jest pusta. Otwórz piosenkę i dodaj ją przyciskiem playlisty w widoku piosenki.",tgPhon:"Wymowa",tgTrans:"Tłumaczenie",tgCoro:"Coro",listTitle:"Piosenki",empty:"Brak piosenek dla tego wyszukiwania. Spróbuj innego słowa.",back:"← Wszystkie piosenki",noRec:"Brak nagrania",playAll:"🔊 Śpiewaj całość",pause:"⏸ Pauza",resume:"▶ Wznów śpiewanie",modePhon:"Głos: wymowa — tak jak napisane",modePt:"Głos: oryginał po portugalsku",selVoiceAria:"Co ma czytać głos",selTempoAria:"Tempo śpiewania",tempoSlow:"Tempo: wolno — do nauki",tempoMid:"Tempo: średnio",tempoFast:"Tempo: jak w roda",stop:"⏹ Stop",favAdd:"☆ Dodaj do ulubionych",favRemove:"★ Ulubione — usuń",recBtn:"🎵 Prawdziwy śpiew",recTitle:"Nagranie",recFail:"Film się nie otwiera? ",recLink:"Otwórz nagranie w YouTube ↗",speed:"Prędkość:",aboutHead:"💡 O czym to jest:",roleCoro:"Coro — wszyscy",roleSolo:"Solo",listen:"Posłuchaj linijki",prev:"← Poprzednia piosenka",next:"Następna piosenka →",linesWord:"linijek",coroWord:"refren",recLabel:"🎵 prawdziwy śpiew",favStatus:"★ Ulubione",diff:{1:"Łatwa",2:"Średnia",3:"Trudniejsza"},diffAria:"trudność"},
+ja:{docTitle:"カポエイラ・ソングブック ― 日本語で学ぶ歌",eyebrow:"アルエ・カポエイラ ― 学習用ソングブック",display:"ソングブック <span>CAPOEIRA</span>",statStart:"まず学ぶ曲",statAll:"ソングブック全曲",statFav:"お気に入り",glossTitle:"発音の読み方 ― 日本人のための12のルール",rulesBtn:"発音ルール",closeLbl:"閉じる",searchPh:"曲を検索… 例：Paraná、海、dendê、Besouro",chipAll:"すべて（10）",diffFilter:"日本人にとっての難易度：{n}／3",chipFav:"★ お気に入り",plBarTitle:"マイプレイリスト",plNamePh:"新しいプレイリスト名…",plCreate:"＋ プレイリストを作成",plNone:"プレイリストはまだありません。",plDeleteQ:"削除？",plSongsWord:"曲",favAddLbl:"お気に入りに追加",favRemoveLbl:"お気に入りから削除",addToPl:"プレイリストに追加",emptyFav:"お気に入りの曲はまだありません。曲の☆を押すとお気に入りに追加されます。",emptyPl:"このプレイリストは空です。曲を開いて、曲の画面のプレイリストボタンで追加してください。",tgPhon:"カタカナ",tgTrans:"訳",tgCoro:"コロ",listTitle:"曲",empty:"この検索に合う曲がありません。別の言葉で試してください。",back:"← 曲の一覧",noRec:"録音なし",playAll:"🔊 全部歌う",pause:"⏸ 一時停止",resume:"▶ 再開",modePhon:"声：カタカナ読み",modePt:"声：ポルトガル語原文",selVoiceAria:"声が読む内容",selTempoAria:"テンポ",tempoSlow:"テンポ：ゆっくり ― 練習用",tempoMid:"テンポ：普通",tempoFast:"テンポ：ホーダの速さ",stop:"⏹ 停止",favAdd:"☆ お気に入りに追加",favRemove:"★ お気に入り ― 削除",recBtn:"🎵 本物の歌",recTitle:"録音",recFail:"動画が開きませんか？ ",recLink:"YouTubeで録音を開く ↗",speed:"速度：",aboutHead:"💡 内容について：",roleCoro:"コロ ― 全員",roleSolo:"ソロ",listen:"この行を聞く",prev:"← 前の曲",next:"次の曲 →",linesWord:"行",coroWord:"コロ",recLabel:"🎵 本物の歌",favStatus:"★ お気に入り",diff:{1:"簡単",2:"普通",3:"難しい"},diffAria:"難易度"}
 };
 function tt(){return T[LANG]}
 function linePh(l){return LANG==="ja"&&l.phj?l.phj:l.ph}
@@ -408,37 +454,92 @@ var GLOSS=[
 {sym:"é ê · ó ô",how_pl:"otwarte i zamknięte e / o",p_pl:"Z kreską (é, ó) samogłoska jest otwarta i szeroka — jak polskie „e” w „ten” i „o” w „kot”: <b>é = E</b> w „A hora é essa”. Z daszkiem (ê, ô) jest węższa i krótsza, bliższa „y” i „u”: <b>você = wo-SE</b>, <b>ioiô = jo-JO</b>.",how_ja:"エとオは各2種類",p_ja:"日本語の「エ」「オ」は各1つだけだが、ポルトガル語には口を開く é/ó と、口をすぼめる ê/ô がある。você の ê はカタカナで「セ」と書いても、短く弱く読むのが本物に近い。"},
 {sym:"á é í ó ú — akcent",how_pl:"mocniej i dłużej; zwykle przedostatnia sylaba",p_pl:"Dobra wiadomość: akcent pada najczęściej tam, gdzie po polsku — na przedostatnią sylabę: <b>capoeira = kapo-EJ-ra</b>. Znaki á, é, í, ó, ú pokazują wyjątki i przesuwają akcent: <b>Paraná = para-NA</b>, <b>dendê = den-DE</b>. Akcentowaną sylabę mów mocniej i trochę dłużej, pozostałe słabiej.",how_ja:"強弱アクセント（高低ではない）",p_ja:"日本語の高低アクセントと違い、ポルトガル語は「強さ」で決まる。アクセントの音節を強く・少し長く、それ以外は弱く・短く。カタカナを全部同じ長さで読まないのが一番のコツ。á・é・ó の記号がある音節がアクセント：Paraná = パラ<strong>ナー</strong>。"}
 ];
-var known={}; var currentFilter="all"; var currentId=null;
+/* Ulubione i własne playlisty — zapisywane w localStorage tej przeglądarki.
+   Strona pozostaje jednym statycznym plikiem HTML (działa też na GitHub Pages);
+   listy żyją lokalnie na urządzeniu użytkownika i nie wymagają serwera. */
+var LS_FAV="spiewnik-capoeira.favorites.v1", LS_PL="spiewnik-capoeira.playlists.v1";
+function loadJSON(key,fallback){try{var v=window.localStorage.getItem(key); if(!v)return fallback; var p=JSON.parse(v); return p==null?fallback:p;}catch(e){return fallback}}
+function saveJSON(key,val){try{window.localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+var favorites=loadJSON(LS_FAV,[]); if(!Array.isArray(favorites))favorites=[];
+var playlists=loadJSON(LS_PL,[]); if(!Array.isArray(playlists))playlists=[];
+playlists=playlists.filter(function(p){return p&&typeof p.name==="string"&&Array.isArray(p.songs)});
+function isFav(id){return favorites.indexOf(id)!==-1}
+function toggleFav(id){var i=favorites.indexOf(id); if(i===-1)favorites.push(id); else favorites.splice(i,1); saveJSON(LS_FAV,favorites);}
+function findPlaylist(pid){for(var i=0;i<playlists.length;i++)if(playlists[i].id===pid)return playlists[i]; return null}
+function createPlaylist(name){
+  name=(name||"").trim(); if(!name)return null;
+  var p={id:"pl"+Date.now().toString(36)+Math.floor(Math.random()*9999),name:name,songs:[]};
+  playlists.push(p); saveJSON(LS_PL,playlists); return p;
+}
+function deletePlaylist(pid){playlists=playlists.filter(function(p){return p.id!==pid}); saveJSON(LS_PL,playlists); if(currentFilter==="pl:"+pid)currentFilter="all";}
+function toggleInPlaylist(pid,songId){var p=findPlaylist(pid); if(!p)return; var i=p.songs.indexOf(songId); if(i===-1)p.songs.push(songId); else p.songs.splice(i,1); saveJSON(LS_PL,playlists);}
+var currentFilter="all"; var currentId=null;
 function stars(n){return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+/* Trudność oceniona osobno dla Polaka (diff) i dla Japończyka (dja).
+   Każda wersja językowa pokazuje tylko własną ocenę: filtr gwiazdkowy,
+   gwiazdki na karcie i plakietka w piosence używają curDiff. */
+function curDiff(s){return LANG==="ja"?(s.dja||s.diff):s.diff}
 function diffClass(d){return d===1?"easy":d===2?"mid":"hard"}
 function esc(s){return s.replace(/</g,"&lt;")}
 function renderGrid(){
   var q=(document.getElementById("search").value||"").toLowerCase();
   var grid=document.getElementById("grid"); grid.innerHTML="";
   var shown=0;
+  var t=tt();
+  var activePl=currentFilter.indexOf("pl:")===0?findPlaylist(currentFilter.slice(3)):null;
   SONGS.forEach(function(s){
-    var isKnown=!!known[s.id];
-    if(currentFilter==="easy"&&s.diff!==1)return;
-    if(currentFilter==="known"&&!isKnown)return;
-    if(currentFilter==="todo"&&isKnown)return;
+    var fav=isFav(s.id);
+    if(currentFilter.indexOf("diff")===0&&curDiff(s)!==parseInt(currentFilter.slice(4),10))return;
+    if(currentFilter==="favorites"&&!fav)return;
+    if(currentFilter.indexOf("pl:")===0&&(!activePl||activePl.songs.indexOf(s.id)===-1))return;
     var hay=(s.title+" "+s.lines.map(function(l){return l.pt+" "+l.pl+" "+(l.phj||"")+" "+(l.jpl||"")}).join(" ")).toLowerCase();
     if(q&&hay.indexOf(q)===-1)return;
     shown++;
     var first=s.lines[0];
-    var t=tt();
-    var card=document.createElement("button"); card.className="card"; card.type="button";
-    card.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>'+s.title+'</h3><span class="stars" aria-label="'+t.diffAria+' '+s.diff+' / 3">'+stars(s.diff)+'</span></div>'
+    var card=document.createElement("div"); card.className="card"; card.setAttribute("role","button"); card.setAttribute("tabindex","0");
+    card.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>'+s.title+'</h3></div>'
       +'<div class="first">'+esc(first.pt)+'</div>'
       +'<div class="phon">🗣️ '+linePhHtml(first)+'</div>'
       +'<div style="font-size:13px;color:var(--muted)">'+esc(lineTr(first))+' • '+s.lines.length+' '+t.linesWord+' • '+t.coroWord+': '+s.lines.filter(function(l){return l.t==="coro"}).length+'×</div>'
-      +'<div class="card-meta"><span class="badge '+diffClass(s.diff)+'">'+t.diff[s.diff]+'</span><span style="font-size:12px;color:var(--muted);font-weight:700">'+(REC[s.id]?t.recLabel:t.noRec)+'</span><span class="status '+(isKnown?"known":"")+'">'+(isKnown?t.knownStatus:t.todoStatus)+'</span></div>';
+      +'<div><span class="stars" aria-label="'+t.diffAria+' '+curDiff(s)+' / 3">'+stars(curDiff(s))+'</span></div>'
+      +'<div class="card-meta"><span class="badge '+diffClass(curDiff(s))+'">'+t.diff[curDiff(s)]+'</span><span style="font-size:12px;color:var(--muted);font-weight:700">'+(REC[s.id]?t.recLabel:t.noRec)+'</span><button class="favbtn '+(fav?"isfav":"")+'" type="button" data-fav="'+s.id+'" aria-label="'+(fav?t.favRemoveLbl:t.favAddLbl)+'" aria-pressed="'+(fav?"true":"false")+'"><span class="star" aria-hidden="true">'+(fav?"★":"☆")+'</span>'+(fav?t.favStatus:"")+'</button></div>';
     card.addEventListener("click",function(){openSong(s.id)});
+    card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openSong(s.id)}});
+    var fb=card.querySelector("[data-fav]");
+    fb.addEventListener("click",function(e){e.stopPropagation(); toggleFav(s.id); renderGrid();});
     grid.appendChild(card);
   });
-  document.getElementById("empty").classList.toggle("hidden",shown>0);
-  var k=Object.keys(known).filter(function(x){return known[x]}).length;
-  document.getElementById("knownStat").textContent=k+" / 10";
-  document.getElementById("progBar").style.width=(k*10)+"%";
+  var emptyEl=document.getElementById("empty");
+  emptyEl.textContent=currentFilter==="favorites"?t.emptyFav:(currentFilter.indexOf("pl:")===0?t.emptyPl:t.empty);
+  emptyEl.classList.toggle("hidden",shown>0);
+  document.getElementById("favStat").textContent=favorites.length+" / "+SONGS.length;
+  document.getElementById("progBar").style.width=(SONGS.length?Math.round(favorites.length/SONGS.length*100):0)+"%";
+  renderPlaylistChips();
+}
+function renderPlaylistChips(){
+  var t=tt();
+  var wrap=document.getElementById("plChips"); if(!wrap)return;
+  wrap.innerHTML="";
+  playlists.forEach(function(p){
+    var w=document.createElement("span"); w.className="plchipwrap"+(currentFilter==="pl:"+p.id?" active":"");
+    var b=document.createElement("button"); b.type="button"; b.className="plchip"+(currentFilter==="pl:"+p.id?" active":"");
+    b.textContent="🎵 "+p.name+" ("+p.songs.length+")";
+    b.addEventListener("click",function(){
+      currentFilter=currentFilter==="pl:"+p.id?"all":"pl:"+p.id;
+      renderStatic(); renderGrid();
+    });
+    var d=document.createElement("button"); d.type="button"; d.className="pldel"; d.textContent="✕"; d.setAttribute("aria-label",p.name+" — ✕");
+    d.addEventListener("click",function(){
+      if(d.getAttribute("data-confirm")==="1"){ deletePlaylist(p.id); renderStatic(); renderGrid(); }
+      else{ d.setAttribute("data-confirm","1"); d.textContent=t.plDeleteQ; d.classList.add("confirm");
+        setTimeout(function(){d.removeAttribute("data-confirm"); d.textContent="✕"; d.classList.remove("confirm");},3000); }
+    });
+    w.appendChild(b); w.appendChild(d); wrap.appendChild(w);
+  });
+  var hint=document.getElementById("plHint");
+  if(hint)hint.textContent=playlists.length?"":t.plNone;
+  var pt=document.getElementById("plToggle");
+  if(pt)pt.classList.toggle("active",currentFilter.indexOf("pl:")===0);
 }
 /* --- Śpiewanie: domyślnie (w obu wersjach językowych) głos pt-BR czyta oryginał
        po portugalsku w wolnym tempie 0,6; opcjonalnie zapis wymowy głosem lokalnym
@@ -548,9 +649,12 @@ function openSong(id){
   var onlyCoro=document.getElementById("tgCoro").checked;
   var t=tt();
   var html='<button class="backbtn" id="backBtn">'+t.back+'</button>'
-    +'<div class="detail-head"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>'+s.title+'</h2><span class="badge '+diffClass(s.diff)+'">'+t.diff[s.diff]+' '+stars(s.diff)+'</span></div>'
+    +'<div class="detail-head"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><h2>'+s.title+'</h2><span class="badge '+diffClass(curDiff(s))+'">'+t.diff[curDiff(s)]+' '+stars(curDiff(s))+'</span></div>'
     +(REC[id]?"":'<p style="color:var(--muted);margin:6px 0 0;font-size:14px;font-weight:700">'+t.noRec+'</p>')
-    +'<div class="detail-actions"><span class="playrow"><button class="btn primary" id="playAll">'+t.playAll+'</button><button class="btn" id="stopBtn">'+t.stop+'</button></span><select class="tempo" id="voiceModeSel" aria-label="'+t.selVoiceAria+'"><option value="phon">'+t.modePhon+'</option><option value="pt" selected>'+t.modePt+'</option></select><select class="tempo" id="tempoSel" aria-label="'+t.selTempoAria+'"><option value="0.6" selected>'+t.tempoSlow+'</option><option value="0.8">'+t.tempoMid+'</option><option value="1.05">'+t.tempoFast+'</option></select><button class="btn yellow" id="markBtn">'+(known[id]?t.marked:t.mark)+'</button><button class="btn" id="rulesBtn" type="button">📖 '+t.rulesBtn+'</button></div></div>';
+    +'<div class="detail-actions"><span class="playrow"><button class="btn primary" id="playAll">'+t.playAll+'</button><button class="btn" id="stopBtn">'+t.stop+'</button></span><select class="tempo" id="voiceModeSel" aria-label="'+t.selVoiceAria+'"><option value="phon">'+t.modePhon+'</option><option value="pt" selected>'+t.modePt+'</option></select><select class="tempo" id="tempoSel" aria-label="'+t.selTempoAria+'"><option value="0.6" selected>'+t.tempoSlow+'</option><option value="0.8">'+t.tempoMid+'</option><option value="1.05">'+t.tempoFast+'</option></select><button class="btn yellow" id="favBtn">'+(isFav(id)?t.favRemove:t.favAdd)+'</button><button class="btn" id="rulesBtn" type="button">📖 '+t.rulesBtn+'</button></div></div>';
+  html+='<div class="plpanel"><h4>'+t.addToPl+'</h4><div class="pltoggles">'
+    +(playlists.length?playlists.map(function(p){var inPl=p.songs.indexOf(id)!==-1; return '<button class="pltoggle'+(inPl?" in":"")+'" type="button" data-pl="'+p.id+'">'+(inPl?"✓ ":"＋ ")+esc(p.name)+'</button>'}).join(""):'<span style="font-size:13.5px;color:var(--muted)">'+t.plNone+'</span>')
+    +'</div><div class="plcreate"><input id="plNameDetail" type="text" maxlength="40" placeholder="'+t.plNamePh+'" aria-label="'+t.plNamePh+'"/><button class="btn" id="plCreateDetailBtn" type="button">'+t.plCreate+'</button></div></div>';
   var rec=REC[id];
   if(rec){
     html+='<div class="recpanel"><div id="recSlot"><button class="recbtn" id="recBtn" type="button">'+t.recBtn+'</button></div><p class="recsrc" style="margin:10px 0 0">'+rec.src+'</p><div class="speedrow hidden" id="speedRow"><span style="font-size:13px;font-weight:700;color:var(--muted)">'+t.speed+'</span><button class="speedbtn" type="button" data-rate="0.5">0,5×</button><button class="speedbtn" type="button" data-rate="0.75">0,75×</button><button class="speedbtn active" type="button" data-rate="1">1×</button><button class="speedbtn" type="button" data-rate="1.25">1,25×</button></div></div>';
@@ -575,7 +679,13 @@ function openSong(id){
   });
   document.getElementById("stopBtn").addEventListener("click",stopSpeak);
   document.getElementById("voiceModeSel").addEventListener("change",function(){stopSpeak();});
-  document.getElementById("markBtn").addEventListener("click",function(){known[id]=!known[id]; renderGrid(); openSong(id);});
+  document.getElementById("favBtn").addEventListener("click",function(){toggleFav(id); renderGrid(); openSong(id);});
+  dv.querySelectorAll("[data-pl]").forEach(function(b){b.addEventListener("click",function(){toggleInPlaylist(b.getAttribute("data-pl"),id); renderGrid(); openSong(id);});});
+  document.getElementById("plCreateDetailBtn").addEventListener("click",function(){
+    var inp=document.getElementById("plNameDetail");
+    var p=createPlaylist(inp?inp.value:"");
+    if(p){toggleInPlaylist(p.id,id); renderGrid(); openSong(id);}
+  });
   document.getElementById("rulesBtn").addEventListener("click",openRules);
   var recBtn=document.getElementById("recBtn");
   if(recBtn&&rec){recBtn.addEventListener("click",function(){
@@ -608,17 +718,22 @@ function renderStatic(){
   document.title=t.docTitle;
   setText("eyebrow",t.eyebrow);
   document.getElementById("displayTitle").innerHTML=t.display;
-  setText("statStart",t.statStart); setText("statAll",t.statAll); setText("statKnown",t.statKnown);
-  setText("glossTitle",t.glossTitle);
+  setText("statStart",t.statStart); setText("statAll",t.statAll); setText("statFav",t.statFav);
+  setText("plBarTitle",t.plBarTitle); setText("plCreateBtn",t.plCreate);
+  var plNameEl=document.getElementById("plName"); if(plNameEl){plNameEl.placeholder=t.plNamePh; plNameEl.setAttribute("aria-label",t.plNamePh);}
   var gh=glossHtml();
-  document.getElementById("gloss").innerHTML=gh;
   document.getElementById("rulesBody").innerHTML=gh;
   setText("rulesTitle",t.glossTitle);
-  setText("rulesChipLbl",t.rulesBtn);
   document.getElementById("rulesClose").setAttribute("aria-label",t.closeLbl);
   var sr=document.getElementById("search"); sr.placeholder=t.searchPh; sr.setAttribute("aria-label",t.searchPh);
-  var chips=[["all",t.chipAll],["easy",t.chipEasy],["known",t.chipKnown],["todo",t.chipTodo]];
-  document.getElementById("filters").innerHTML=chips.map(function(c){return '<button class="chip'+(currentFilter===c[0]?" active":"")+'" data-f="'+c[0]+'">'+c[1]+'</button>'}).join("");
+  var chipsHtml='<button class="chip'+(currentFilter==="all"?" active":"")+'" data-f="all">'+t.chipAll+'</button>';
+  for(var dn=1;dn<=3;dn++){
+    var dlbl=t.diffFilter.replace("{n}",dn);
+    chipsHtml+='<button class="chip'+(currentFilter==="diff"+dn?" active":"")+'" data-f="diff'+dn+'" aria-label="'+dlbl+'" title="'+dlbl+'"><span class="dstars" aria-hidden="true">'+stars(dn)+'</span></button>';
+  }
+  document.getElementById("filters").innerHTML=chipsHtml;
+  var ffb=document.getElementById("favFilterBtn");
+  if(ffb){ffb.textContent=t.chipFav; ffb.classList.toggle("active",currentFilter==="favorites");}
   setText("tgPhonLbl",t.tgPhon); setText("tgTransLbl",t.tgTrans); setText("tgCoroLbl",t.tgCoro);
   setText("listTitle",t.listTitle);
   setText("empty",t.empty);
@@ -630,23 +745,34 @@ function setLang(l){
   renderStatic(); renderGrid();
   if(currentId)openSong(currentId);
 }
-/* Zasady wymowy: na liście zwinięte pod przyciskiem (domyślnie schowane);
-   ten sam zestaw zasad otwiera się też jako nakładka — z paska narzędzi listy
-   i z widoku piosenki — więc da się je podejrzeć w każdej chwili. */
-var glossOpen=false;
-document.getElementById("glossToggle").addEventListener("click",function(){
-  glossOpen=!glossOpen;
-  document.getElementById("glossWrap").classList.toggle("hidden",!glossOpen);
-  document.getElementById("glossToggle").setAttribute("aria-expanded",glossOpen?"true":"false");
+/* Zasady wymowy: dostępne tylko z widoku otwartej piosenki —
+   przycisk „Zasady wymowy” otwiera je jako nakładkę (rulesOverlay).
+   Na liście piosenek przycisku zasad nie ma (usunięty na życzenie). */
+/* Moje playlisty: na liście tylko jeden mały przycisk; pole tworzenia,
+   lista playlist i podpowiedź rozwijają się dopiero po kliknięciu. */
+var plOpen=false;
+document.getElementById("plToggle").addEventListener("click",function(){
+  plOpen=!plOpen;
+  document.getElementById("plWrap").classList.toggle("hidden",!plOpen);
+  document.getElementById("plToggle").setAttribute("aria-expanded",plOpen?"true":"false");
 });
 function openRules(){document.getElementById("rulesOverlay").classList.remove("hidden");document.body.style.overflow="hidden";}
 function closeRules(){document.getElementById("rulesOverlay").classList.add("hidden");document.body.style.overflow="";}
-document.getElementById("rulesChip").addEventListener("click",openRules);
 document.getElementById("rulesClose").addEventListener("click",closeRules);
 document.getElementById("rulesOverlay").addEventListener("click",function(e){if(e.target===this)closeRules();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeRules();});
+document.getElementById("plCreateBtn").addEventListener("click",function(){
+  var inp=document.getElementById("plName");
+  var p=createPlaylist(inp?inp.value:"");
+  if(p){inp.value=""; currentFilter="pl:"+p.id; renderStatic(); renderGrid();}
+});
+document.getElementById("plName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault(); document.getElementById("plCreateBtn").click();}});
 document.getElementById("search").addEventListener("input",renderGrid);
-document.getElementById("filters").addEventListener("click",function(e){var c=e.target.closest(".chip"); if(!c)return; document.querySelectorAll("#filters .chip").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); currentFilter=c.getAttribute("data-f"); renderGrid();});
+document.getElementById("filters").addEventListener("click",function(e){var c=e.target.closest(".chip"); if(!c)return; document.querySelectorAll("#filters .chip").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); var fb=document.getElementById("favFilterBtn"); if(fb)fb.classList.remove("active"); currentFilter=c.getAttribute("data-f"); renderGrid();});
+document.getElementById("favFilterBtn").addEventListener("click",function(){
+  currentFilter=currentFilter==="favorites"?"all":"favorites";
+  renderStatic(); renderGrid();
+});
 document.querySelectorAll(".langbtn").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))})});
 ["tgPhon","tgTrans","tgCoro"].forEach(function(id){document.getElementById(id).addEventListener("change",function(){if(currentId)openSong(currentId)})});
 if(window.speechSynthesis){try{pickVoice(); window.speechSynthesis.onvoiceschanged=function(){pickVoice();};}catch(e){}}
