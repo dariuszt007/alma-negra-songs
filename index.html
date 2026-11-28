@@ -45,9 +45,6 @@ a{color:var(--green2)}
 .chip .dstars{color:#EAB308;letter-spacing:1px;font-size:14px}
 .chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
 .chip.active{background:var(--green);color:#fff;border-color:var(--green)}
-.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.toggle{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
-.toggle input{width:20px;height:20px;accent-color:var(--green)}
 .section-title{font-family:"Bebas Neue",sans-serif;font-size:30px;letter-spacing:.03em;margin:22px 0 4px}
 .section-sub{color:var(--muted);font-size:14px;margin:0 0 12px}
 .gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -205,11 +202,6 @@ select.tempo{border-radius:999px;padding:10px 12px;font-weight:800;border:1.5px 
       </div>
       <div class="plchips" id="plChips"></div>
       <p class="plhint" id="plHint"></p>
-    </div>
-    <div class="toggles">
-      <label class="toggle"><input type="checkbox" id="tgPhon" checked/> <span id="tgPhonLbl">Wymowa</span></label>
-      <label class="toggle"><input type="checkbox" id="tgTrans" checked/> <span id="tgTransLbl">Tłumaczenie</span></label>
-      <label class="toggle"><input type="checkbox" id="tgCoro"/> <span id="tgCoroLbl">Coro</span></label>
     </div>
   </div>
 
@@ -417,8 +409,8 @@ SONGS.forEach(function(s){var j=JA_DATA[s.id]; if(j)s.aboutJa=j.about; s.lines.f
 var LANG="pl";
 try{var _nl=(navigator.language||"").toLowerCase(); if(_nl.indexOf("ja")===0)LANG="ja";}catch(e){}
 var T={
-pl:{docTitle:"Śpiewnik Capoeira — nauka dla Polaków",eyebrow:"Aruê Capoeira Polska • Śpiewnik do nauki",display:"ŚPIEWNIK <span>CAPOEIRA</span>",statStart:"piosenek na start",statAll:"w całym śpiewniku",statFav:"w ulubionych",glossTitle:"Jak czytać wymowę? — 12 zasad dla Polaków",rulesBtn:"Zasady wymowy",closeLbl:"Zamknij",searchPh:"Szukaj piosenki… np. Paraná, morze, dendê, Besouro",chipAll:"Wszystkie (10)",diffFilter:"Trudność dla Polaka: {n} z 3",chipFav:"★ Ulubione",plBarTitle:"Moje playlisty",plNamePh:"Nazwa nowej playlisty…",plCreate:"＋ Utwórz playlistę",plNone:"Nie masz jeszcze żadnej playlisty.",plDeleteQ:"Usunąć?",plSongsWord:"piosenek",favAddLbl:"Dodaj do ulubionych",favRemoveLbl:"Usuń z ulubionych",addToPl:"Dodaj do playlisty",emptyFav:"Nie masz jeszcze ulubionych piosenek. Kliknij gwiazdkę ☆ przy piosence, aby dodać ją do ulubionych.",emptyPl:"Ta playlista jest pusta. Otwórz piosenkę i dodaj ją przyciskiem playlisty w widoku piosenki.",tgPhon:"Wymowa",tgTrans:"Tłumaczenie",tgCoro:"Coro",listTitle:"Piosenki",empty:"Brak piosenek dla tego wyszukiwania. Spróbuj innego słowa.",back:"← Wszystkie piosenki",noRec:"Brak nagrania",playAll:"🔊 Śpiewaj całość",pause:"⏸ Pauza",resume:"▶ Wznów śpiewanie",modePhon:"Głos: wymowa — tak jak napisane",modePt:"Głos: oryginał po portugalsku",selVoiceAria:"Co ma czytać głos",selTempoAria:"Tempo śpiewania",tempoSlow:"Tempo: wolno — do nauki",tempoMid:"Tempo: średnio",tempoFast:"Tempo: jak w roda",stop:"⏹ Stop",favAdd:"☆ Dodaj do ulubionych",favRemove:"★ Ulubione — usuń",recBtn:"🎵 Prawdziwy śpiew",recTitle:"Nagranie",recFail:"Film się nie otwiera? ",recLink:"Otwórz nagranie w YouTube ↗",speed:"Prędkość:",aboutHead:"💡 O czym to jest:",roleCoro:"Coro — wszyscy",roleSolo:"Solo",listen:"Posłuchaj linijki",prev:"← Poprzednia piosenka",next:"Następna piosenka →",linesWord:"linijek",coroWord:"refren",recLabel:"🎵 prawdziwy śpiew",favStatus:"★ Ulubione",diff:{1:"Łatwa",2:"Średnia",3:"Trudniejsza"},diffAria:"trudność"},
-ja:{docTitle:"カポエイラ・ソングブック ― 日本語で学ぶ歌",eyebrow:"アルエ・カポエイラ ― 学習用ソングブック",display:"ソングブック <span>CAPOEIRA</span>",statStart:"まず学ぶ曲",statAll:"ソングブック全曲",statFav:"お気に入り",glossTitle:"発音の読み方 ― 日本人のための12のルール",rulesBtn:"発音ルール",closeLbl:"閉じる",searchPh:"曲を検索… 例：Paraná、海、dendê、Besouro",chipAll:"すべて（10）",diffFilter:"日本人にとっての難易度：{n}／3",chipFav:"★ お気に入り",plBarTitle:"マイプレイリスト",plNamePh:"新しいプレイリスト名…",plCreate:"＋ プレイリストを作成",plNone:"プレイリストはまだありません。",plDeleteQ:"削除？",plSongsWord:"曲",favAddLbl:"お気に入りに追加",favRemoveLbl:"お気に入りから削除",addToPl:"プレイリストに追加",emptyFav:"お気に入りの曲はまだありません。曲の☆を押すとお気に入りに追加されます。",emptyPl:"このプレイリストは空です。曲を開いて、曲の画面のプレイリストボタンで追加してください。",tgPhon:"カタカナ",tgTrans:"訳",tgCoro:"コロ",listTitle:"曲",empty:"この検索に合う曲がありません。別の言葉で試してください。",back:"← 曲の一覧",noRec:"録音なし",playAll:"🔊 全部歌う",pause:"⏸ 一時停止",resume:"▶ 再開",modePhon:"声：カタカナ読み",modePt:"声：ポルトガル語原文",selVoiceAria:"声が読む内容",selTempoAria:"テンポ",tempoSlow:"テンポ：ゆっくり ― 練習用",tempoMid:"テンポ：普通",tempoFast:"テンポ：ホーダの速さ",stop:"⏹ 停止",favAdd:"☆ お気に入りに追加",favRemove:"★ お気に入り ― 削除",recBtn:"🎵 本物の歌",recTitle:"録音",recFail:"動画が開きませんか？ ",recLink:"YouTubeで録音を開く ↗",speed:"速度：",aboutHead:"💡 内容について：",roleCoro:"コロ ― 全員",roleSolo:"ソロ",listen:"この行を聞く",prev:"← 前の曲",next:"次の曲 →",linesWord:"行",coroWord:"コロ",recLabel:"🎵 本物の歌",favStatus:"★ お気に入り",diff:{1:"簡単",2:"普通",3:"難しい"},diffAria:"難易度"}
+pl:{docTitle:"Śpiewnik Capoeira — nauka dla Polaków",eyebrow:"Aruê Capoeira Polska • Śpiewnik do nauki",display:"ŚPIEWNIK <span>CAPOEIRA</span>",statStart:"piosenek na start",statAll:"w całym śpiewniku",statFav:"w ulubionych",glossTitle:"Jak czytać wymowę? — 12 zasad dla Polaków",rulesBtn:"Zasady wymowy",closeLbl:"Zamknij",searchPh:"Szukaj piosenki… np. Paraná, morze, dendê, Besouro",chipAll:"Wszystkie (10)",diffFilter:"Trudność dla Polaka: {n} z 3",chipFav:"★ Ulubione",plBarTitle:"Moje playlisty",plNamePh:"Nazwa nowej playlisty…",plCreate:"＋ Utwórz playlistę",plNone:"Nie masz jeszcze żadnej playlisty.",plDeleteQ:"Usunąć?",plSongsWord:"piosenek",favAddLbl:"Dodaj do ulubionych",favRemoveLbl:"Usuń z ulubionych",addToPl:"Dodaj do playlisty",emptyFav:"Nie masz jeszcze ulubionych piosenek. Kliknij gwiazdkę ☆ przy piosence, aby dodać ją do ulubionych.",emptyPl:"Ta playlista jest pusta. Otwórz piosenkę i dodaj ją przyciskiem playlisty w widoku piosenki.",listTitle:"Piosenki",empty:"Brak piosenek dla tego wyszukiwania. Spróbuj innego słowa.",back:"← Wszystkie piosenki",noRec:"Brak nagrania",playAll:"🔊 Śpiewaj całość",pause:"⏸ Pauza",resume:"▶ Wznów śpiewanie",modePhon:"Głos: wymowa — tak jak napisane",modePt:"Głos: oryginał po portugalsku",selVoiceAria:"Co ma czytać głos",selTempoAria:"Tempo śpiewania",tempoSlow:"Tempo: wolno — do nauki",tempoMid:"Tempo: średnio",tempoFast:"Tempo: jak w roda",stop:"⏹ Stop",favAdd:"☆ Dodaj do ulubionych",favRemove:"★ Ulubione — usuń",recBtn:"🎵 Prawdziwy śpiew",recTitle:"Nagranie",recFail:"Film się nie otwiera? ",recLink:"Otwórz nagranie w YouTube ↗",speed:"Prędkość:",aboutHead:"💡 O czym to jest:",roleCoro:"Coro — wszyscy",roleSolo:"Solo",listen:"Posłuchaj linijki",prev:"← Poprzednia piosenka",next:"Następna piosenka →",linesWord:"linijek",coroWord:"refren",recLabel:"🎵 prawdziwy śpiew",favStatus:"★ Ulubione",diff:{1:"Łatwa",2:"Średnia",3:"Trudniejsza"},diffAria:"trudność"},
+ja:{docTitle:"カポエイラ・ソングブック ― 日本語で学ぶ歌",eyebrow:"アルエ・カポエイラ ― 学習用ソングブック",display:"ソングブック <span>CAPOEIRA</span>",statStart:"まず学ぶ曲",statAll:"ソングブック全曲",statFav:"お気に入り",glossTitle:"発音の読み方 ― 日本人のための12のルール",rulesBtn:"発音ルール",closeLbl:"閉じる",searchPh:"曲を検索… 例：Paraná、海、dendê、Besouro",chipAll:"すべて（10）",diffFilter:"日本人にとっての難易度：{n}／3",chipFav:"★ お気に入り",plBarTitle:"マイプレイリスト",plNamePh:"新しいプレイリスト名…",plCreate:"＋ プレイリストを作成",plNone:"プレイリストはまだありません。",plDeleteQ:"削除？",plSongsWord:"曲",favAddLbl:"お気に入りに追加",favRemoveLbl:"お気に入りから削除",addToPl:"プレイリストに追加",emptyFav:"お気に入りの曲はまだありません。曲の☆を押すとお気に入りに追加されます。",emptyPl:"このプレイリストは空です。曲を開いて、曲の画面のプレイリストボタンで追加してください。",listTitle:"曲",empty:"この検索に合う曲がありません。別の言葉で試してください。",back:"← 曲の一覧",noRec:"録音なし",playAll:"🔊 全部歌う",pause:"⏸ 一時停止",resume:"▶ 再開",modePhon:"声：カタカナ読み",modePt:"声：ポルトガル語原文",selVoiceAria:"声が読む内容",selTempoAria:"テンポ",tempoSlow:"テンポ：ゆっくり ― 練習用",tempoMid:"テンポ：普通",tempoFast:"テンポ：ホーダの速さ",stop:"⏹ 停止",favAdd:"☆ お気に入りに追加",favRemove:"★ お気に入り ― 削除",recBtn:"🎵 本物の歌",recTitle:"録音",recFail:"動画が開きませんか？ ",recLink:"YouTubeで録音を開く ↗",speed:"速度：",aboutHead:"💡 内容について：",roleCoro:"コロ ― 全員",roleSolo:"ソロ",listen:"この行を聞く",prev:"← 前の曲",next:"次の曲 →",linesWord:"行",coroWord:"コロ",recLabel:"🎵 本物の歌",favStatus:"★ お気に入り",diff:{1:"簡単",2:"普通",3:"難しい"},diffAria:"難易度"}
 };
 function tt(){return T[LANG]}
 function linePh(l){return LANG==="ja"&&l.phj?l.phj:l.ph}
@@ -643,9 +635,6 @@ function openSong(id){
   var s=SONGS.filter(function(x){return x.id===id})[0]; if(!s)return;
   document.getElementById("listView").classList.add("hidden");
   var dv=document.getElementById("detailView"); dv.classList.add("open");
-  var showPhon=document.getElementById("tgPhon").checked;
-  var showTrans=document.getElementById("tgTrans").checked;
-  var onlyCoro=document.getElementById("tgCoro").checked;
   var t=tt();
   var html='<button class="backbtn" id="backBtn">'+t.back+'</button>'
     +'<div class="detail-head"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><h2>'+s.title+'</h2><span class="badge '+diffClass(curDiff(s))+'">'+t.diff[curDiff(s)]+' '+stars(curDiff(s))+'</span></div>'
@@ -659,10 +648,9 @@ function openSong(id){
     html+='<div class="recpanel"><div id="recSlot"><button class="recbtn" id="recBtn" type="button">'+t.recBtn+'</button></div><p class="recsrc" style="margin:10px 0 0">'+rec.src+'</p><div class="speedrow hidden" id="speedRow"><span style="font-size:13px;font-weight:700;color:var(--muted)">'+t.speed+'</span><button class="speedbtn" type="button" data-rate="0.5">0,5×</button><button class="speedbtn" type="button" data-rate="0.75">0,75×</button><button class="speedbtn active" type="button" data-rate="1">1×</button><button class="speedbtn" type="button" data-rate="1.25">1,25×</button></div></div>';
   }
   s.lines.forEach(function(l,idx){
-    if(onlyCoro&&l.t!=="coro")return;
     html+='<div class="lineblock '+l.t+'" data-line="'+idx+'"><div class="line-top"><div class="pt">'+ptRich(l)+'</div><div class="line-ctrls"><span class="role '+l.t+'">'+(l.t==="coro"?t.roleCoro:t.roleSolo)+'</span><button class="speak" data-speak="'+idx+'" aria-label="'+t.listen+'">🔊</button></div></div>'
-      +(showPhon?'<div class="phon-line">🗣️ '+linePhHtml(l)+'</div>':"")
-      +(showTrans?'<div class="pl">'+esc(lineTr(l))+'</div>':"")
+      +'<div class="phon-line">🗣️ '+linePhHtml(l)+'</div>'
+      +'<div class="pl">'+esc(lineTr(l))+'</div>'
       +'</div>';
   });
   if(s.about) html+='<div class="about"><strong>'+t.aboutHead+'</strong> '+esc(songAbout(s))+'</div>';
@@ -733,7 +721,6 @@ function renderStatic(){
   document.getElementById("filters").innerHTML=chipsHtml;
   var ffb=document.getElementById("favFilterBtn");
   if(ffb){ffb.textContent=t.chipFav; ffb.classList.toggle("active",currentFilter==="favorites");}
-  setText("tgPhonLbl",t.tgPhon); setText("tgTransLbl",t.tgTrans); setText("tgCoroLbl",t.tgCoro);
   setText("listTitle",t.listTitle);
   setText("empty",t.empty);
   document.querySelectorAll(".langbtn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-lang")===LANG)});
@@ -773,7 +760,6 @@ document.getElementById("favFilterBtn").addEventListener("click",function(){
   renderStatic(); renderGrid();
 });
 document.querySelectorAll(".langbtn").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))})});
-["tgPhon","tgTrans","tgCoro"].forEach(function(id){document.getElementById(id).addEventListener("change",function(){if(currentId)openSong(currentId)})});
 if(window.speechSynthesis){try{pickVoice(); window.speechSynthesis.onvoiceschanged=function(){pickVoice();};}catch(e){}}
 setInterval(function(){try{if(playing&&!paused&&window.speechSynthesis&&window.speechSynthesis.speaking){window.speechSynthesis.resume()}}catch(e){}},10000);
 renderStatic();
