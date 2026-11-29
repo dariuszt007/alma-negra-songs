@@ -171,7 +171,6 @@ select.tempo{border-radius:999px;padding:10px 12px;font-weight:800;border:1.5px 
     </div>
     <div>
       <div class="stats">
-        <div class="stat"><b>10</b><span id="statStart">piosenek na start</span></div>
         <div class="stat"><b>32</b><span id="statAll">w całym śpiewniku</span></div>
         <div class="stat"><b id="favStat">0 / 10</b><span id="statFav">w ulubionych</span></div>
       </div>
@@ -643,7 +642,7 @@ function openSong(id){
   var html='<button class="backbtn" id="backBtn">'+t.back+'</button>'
     +'<div class="detail-head"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><h2>'+s.title+'</h2><span class="badge '+diffClass(curDiff(s))+'">'+t.diff[curDiff(s)]+' '+stars(curDiff(s))+'</span></div>'
     +(REC[id]?"":'<p style="color:var(--muted);margin:6px 0 0;font-size:14px;font-weight:700">'+t.noRec+'</p>')
-    +'<div class="detail-actions"><span class="playrow"><button class="btn primary" id="playAll">'+t.playAll+'</button><button class="btn" id="stopBtn">'+t.stop+'</button></span><select class="tempo" id="tempoSel" aria-label="'+t.selTempoAria+'"><option value="0.6" selected>'+t.tempoSlow+'</option><option value="0.8">'+t.tempoMid+'</option><option value="1.05">'+t.tempoFast+'</option></select><button class="btn yellow" id="favBtn">'+(isFav(id)?t.favRemove:t.favAdd)+'</button><button class="btn" id="rulesBtn" type="button">📖 '+t.rulesBtn+'</button></div></div>';
+    +'<div class="detail-actions"><select class="tempo" id="tempoSel" aria-label="'+t.selTempoAria+'"><option value="0.6" selected>'+t.tempoSlow+'</option><option value="0.8">'+t.tempoMid+'</option><option value="1.05">'+t.tempoFast+'</option></select><button class="btn yellow" id="favBtn">'+(isFav(id)?t.favRemove:t.favAdd)+'</button><button class="btn" id="rulesBtn" type="button">📖 '+t.rulesBtn+'</button></div></div>';
   html+='<div class="plpanel"><button class="pl-toggle" id="plPanelToggle" type="button" aria-expanded="'+(plPanelOpen?"true":"false")+'" aria-controls="plPanelBody">🎵 '+t.addToPl+'<span class="chev" aria-hidden="true">▾</span></button>'
     +'<div id="plPanelBody"'+(plPanelOpen?'':' class="hidden"')+'><div class="pltoggles">'
     +(playlists.length?playlists.map(function(p){var inPl=p.songs.indexOf(id)!==-1; return '<button class="pltoggle'+(inPl?" in":"")+'" type="button" data-pl="'+p.id+'">'+(inPl?"✓ ":"＋ ")+esc(p.name)+'</button>'}).join(""):'<span style="font-size:13.5px;color:var(--muted)">'+t.plNone+'</span>')
@@ -662,14 +661,6 @@ function openSong(id){
   html+='<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="prevBtn">'+t.prev+'</button><button class="btn" id="nextBtn">'+t.next+'</button></div>';
   dv.innerHTML=html;
   document.getElementById("backBtn").addEventListener("click",closeSong);
-  document.getElementById("playAll").addEventListener("click",function(){
-    if(playing){
-      if(paused){try{window.speechSynthesis.resume()}catch(e){} paused=false;}
-      else{try{window.speechSynthesis.pause()}catch(e){} paused=true;}
-      updatePlayBtn();
-    }else{playLines(s,0)}
-  });
-  document.getElementById("stopBtn").addEventListener("click",stopSpeak);
   document.getElementById("favBtn").addEventListener("click",function(){toggleFav(id); renderGrid(); openSong(id);});
   var ppt=document.getElementById("plPanelToggle");
   if(ppt)ppt.addEventListener("click",function(){
